@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flowchart 1"/>
+        <attribute name="authors" value="HP"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-05 01:39:59 PM"/>
+        <attribute name="created" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MTI6NTY6MTEgUE07MjQ2Mw=="/>
+        <attribute name="edited" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MDE6Mzk6NTkgUE07MTsyNTgy"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="residentname" type="String" array="False" size=""/>
+            <declare name="wastelocation" type="String" array="False" size=""/>
+            <declare name="wastetype" type="String" array="False" size=""/>
+            <declare name="description" type="String" array="False" size=""/>
+            <declare name="trackingNumber" type="Integer" array="False" size=""/>
+            <declare name="status" type="String" array="False" size=""/>
+            <input variable="residentName"/>
+            <input variable="wastelocation"/>
+            <input variable="wastetype"/>
+            <input variable="description"/>
+            <if expression="residentName = &quot;&quot; OR wasteLocation = &quot;&quot; OR wasteType = &quot;&quot; OR description = &quot;&quot;">
+                <then>
+                    <output expression="&quot;Please complete all required fields.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <assign variable="trackingNumber" expression="1000 + RANDOM(9000)"/>
+                    <assign variable="status" expression="&quot;Pending&quot;"/>
+                    <output expression="&quot;Report submitted successfully.&quot;" newline="True"/>
+                    <output expression="trackingNumber" newline="True"/>
+                    <output expression="&quot;Current status: &quot; &amp; status" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

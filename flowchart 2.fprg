@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flowchart 2"/>
+        <attribute name="authors" value="HP"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-05 02:21:55 PM"/>
+        <attribute name="created" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MDE6NDA6MzMgUE07MjQ1OA=="/>
+        <attribute name="edited" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MDI6MjE6NTUgUE07MTsyNTcw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="trackingNumber" type="Integer" array="False" size=""/>
+            <declare name="collectionTeam" type="String" array="False" size=""/>
+            <declare name="status" type="String" array="False" size=""/>
+            <declare name="collectionTeamAvailable" type="Boolean" array="False" size=""/>
+            <declare name="collectionConfirmed" type="Boolean" array="False" size=""/>
+            <declare name="reportFound" type="Boolean" array="False" size=""/>
+            <declare name="staffName" type="String" array="False" size=""/>
+            <input variable="trackingNumber"/>
+            <input variable="reportFound"/>
+            <input variable="status"/>
+            <if expression="reportFound = true">
+                <then>
+                    <if expression="status = &quot;Pending&quot;">
+                        <then>
+                            <input variable="collectionTeamAvailable"/>
+                            <if expression="collectionTeamAvailable = true">
+                                <then>
+                                    <input variable="collectionTeam"/>
+                                    <assign variable="status" expression="&quot;Assigned&quot;"/>
+                                    <output expression="&quot;Collection team assigned successfully.&quot;" newline="True"/>
+                                    <input variable="collectionConfirmed"/>
+                                    <if expression="collectionConfirmed = true">
+                                        <then>
+                                            <assign variable="status" expression="&quot;Completed&quot;"/>
+                                            <output expression="&quot;Waste collection completed successfully.&quot;" newline="True"/>
+                                            <do expression="&quot;Current status: &quot; &amp; status"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Report is still being processed.&quot;" newline="True"/>
+                                            <output expression="&quot;Current status: &quot; &amp; status" newline="True"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Awaiting team assignment.&quot;" newline="True"/>
+                                    <output expression="&quot;Current status: &quot; &amp; status" newline="True"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <output expression="&quot;Current status: &quot; &amp; status" newline="True"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;Report not found.&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

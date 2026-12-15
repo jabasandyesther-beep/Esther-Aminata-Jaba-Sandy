@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flowchart3"/>
+        <attribute name="authors" value="HP"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-05 02:58:44 PM"/>
+        <attribute name="created" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MDI6MzI6NTEgUE07MjQ2MA=="/>
+        <attribute name="edited" value="SFA7REVTS1RPUC1SNURPRTEyOzIwMjYtMTItMDU7MDI6NTg6NDQgUE07MTsyNTc4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="trackingNumber" type="Integer" array="False" size=""/>
+            <declare name="reportFound" type="Boolean" array="False" size=""/>
+            <declare name="status" type="String" array="False" size=""/>
+            <input variable="trackingNumber"/>
+            <input variable="reportFound"/>
+            <if expression="reportFound = true">
+                <then>
+                    <input variable="status"/>
+                    <output expression="&quot;Tracking number: &quot; &amp; trackingNumber" newline="True"/>
+                    <output expression="&quot;Report status: &quot; &amp; status" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Tracking number not found.&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="start" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="trackingNumber" type="Integer" array="False" size=""/>
+            <declare name="reportfound" type="Boolean" array="False" size=""/>
+            <declare name="status" type="String" array="False" size=""/>
+            <input variable="trackingNumber"/>
+            <input variable="reportfound"/>
+            <if expression="reportFound = true">
+                <then>
+                    <input variable="status"/>
+                    <output expression="&quot;Tracking number: &quot; &amp; trackingNumber" newline="True"/>
+                    <output expression="&quot;Report status: &quot; &amp; status" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Report status: &quot; &amp; status" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
